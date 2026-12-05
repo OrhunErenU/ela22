@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>İyi ki doğdun Ela</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: tender, quiet, personal; a love note, not a party flyer
+   IDEA: a sealed envelope you open; the letter unfolds with polaroids tucked between its lines
+   PICTURE: envelope with a "22" wax seal, then the letter and its photos, then 22 candles
+   COLOUR and TYPE: deep wine night, blush paper, warm candle gold; Caveat handwriting + Nunito
+   LAYOUT: one centred column, scrolling down like reading a letter */
+:root{color-scheme:dark;--bg:#2b0c1f;--bg2:#4a1534;--blush:#f5c6d2;--paper:#fff8f4;--ink:#3b1628;--gold:#ffcf6e;--soft:#e9b7c6;--rose:#b23a5e}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fixed;color:var(--blush);font:16px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip;min-height:100vh}
+.hand{font-family:Caveat,"Segoe Print",cursive}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#sky{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+#sky svg{position:absolute;bottom:-40px;opacity:0;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(0);opacity:0}10%{opacity:.55}90%{opacity:.35}100%{transform:translateY(-115vh) rotate(25deg);opacity:0}}
+</style>
+<div id="sky" aria-hidden="true"></div>
+
+<style>
+#stage{position:relative;z-index:1;min-height:100svh;display:grid;place-items:center;padding:24px 16px;text-align:center}
+.to{font-size:clamp(40px,11vw,64px);line-height:1;color:var(--paper);margin:0 0 6px}
+.hint{color:var(--soft);font-size:15px;margin:0 0 34px;opacity:.85}
+.env{position:relative;width:min(340px,86vw);aspect-ratio:1.6;margin:0 auto;cursor:pointer;perspective:900px;border:0;background:none;padding:0;display:block}
+.env:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:8px}
+.back{position:absolute;inset:0;background:#c9506f;border-radius:10px;box-shadow:0 30px 60px -20px #0009}
+.card{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:6px;transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s;display:grid;place-items:center;color:var(--ink);font-size:28px}
+.front{position:absolute;inset:0;border-radius:10px;background:
+  linear-gradient(to top right,#d9647f 49.6%,transparent 50%) left/50% 100% no-repeat,
+  linear-gradient(to top left,#d9647f 49.6%,transparent 50%) right/50% 100% no-repeat;z-index:2}
+.front::after{content:"";position:absolute;left:0;right:0;bottom:0;height:58%;background:linear-gradient(to top,#e27590,#de6e8a);clip-path:polygon(0 100%,50% 0,100% 100%);border-radius:0 0 10px 10px}
+.flap{position:absolute;left:0;right:0;top:0;height:60%;background:linear-gradient(#b8425f,#cf5a78);clip-path:polygon(0 0,100% 0,50% 100%);transform-origin:top;transition:transform .7s ease,z-index 0s .35s;z-index:3}
+.seal{position:absolute;left:50%;top:60%;width:62px;height:62px;margin:-31px 0 0 -31px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#f7d57f,#d9a640 60%,#a8781f);z-index:4;display:grid;place-items:center;color:#5a2b10;font:700 26px Caveat,cursive;box-shadow:0 4px 10px #0006,inset 0 -3px 6px #0003;transition:opacity .3s}
+.env.open .seal{opacity:0}
+.env.open .flap{transform:rotateX(180deg);z-index:0}
+.env.open .card{transform:translateY(-58%)}
+.env:not(.open){animation:bob 3s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px)}}
+</style>
+<section id="stage">
+  <div>
+    <h1 class="to hand">Ela'ya</h1>
+    <p class="hint">Zarfı açmak için dokun</p>
+    <button class="env" id="env" aria-label="Zarfı aç">
+      <span class="back"></span>
+      <span class="card hand">♥</span>
+      <span class="front"></span>
+      <span class="flap"></span>
+      <span class="seal">22</span>
+    </button>
+  </div>
+</section>
+
+<style>
+#letter{position:relative;z-index:1;display:none;padding:clamp(28px,6vw,72px) 14px 40px}
+.paper{max-width:640px;margin:0 auto;background:var(--paper);color:var(--ink);border-radius:14px;padding:clamp(28px,6vw,56px) clamp(20px,6vw,56px);box-shadow:0 40px 80px -30px #000a}
+.rv{opacity:0;transform:translateY(14px);transition:opacity .9s ease,transform .9s ease}
+.rv.in{opacity:1;transform:none}
+.paper p{font-family:Caveat,cursive;font-size:clamp(23px,5.6vw,27px);line-height:1.5;margin:0 0 28px}
+.paper .hi{font-size:clamp(34px,8vw,42px);font-weight:700;color:var(--rose);margin-bottom:14px}
+.paper .end{font-size:clamp(36px,8.5vw,46px);font-weight:700;color:var(--rose);text-align:right;margin:8px 0 0}
+.pics{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px 14px;margin:6px -6px 40px;align-items:start}
+.pics.three{grid-template-columns:repeat(3,minmax(0,1fr))}
+.pics .wide{grid-column:1/-1;max-width:78%;justify-self:center}
+.pol{margin:0;background:#fff;padding:7px 7px 0;border-radius:3px;box-shadow:0 10px 24px -10px #3b162866,0 1px 3px #3b162833;transform:rotate(var(--r,0deg));cursor:zoom-in;position:relative}
+.pol::before{content:"";position:absolute;top:-9px;left:50%;width:54px;height:18px;margin-left:-27px;background:#f5c6d2b3;transform:rotate(calc(var(--r,0deg) * -1.5));border-radius:2px}
+.pol img{display:block;width:100%;aspect-ratio:3/4;object-fit:cover;background:#f1e4e7;border-radius:1px}
+.pol.l img{aspect-ratio:4/3}
+.pol.top img{object-position:top}
+.pol figcaption{font:600 clamp(18px,4.6vw,22px)/1.2 Caveat,cursive;color:var(--ink);text-align:center;padding:6px 2px 8px;min-height:14px}
+.vs{display:flex;align-items:center;justify-content:center;font:700 clamp(26px,6vw,32px) Caveat,cursive;color:var(--rose)}
+@media(max-width:480px){.pics.three{grid-template-columns:repeat(2,minmax(0,1fr))}.pics .wide{max-width:92%}}
+</style>
+<section id="letter">
+  <div class="paper" id="paper">
+    <p class="hi rv">Bitanemmm,</p>
+    <p class="rv">Seni ilk gördüğüm zamanı hatırlıyorum, bi de şimdi bakıyorum; hâlâ aynı temiz, güzel, tatlı halinlesin. Kaç sene geçmiş üstünden, artık 22 yaşında oldun. Bazen zor bazen kolay olsa da 21 yaşını mutlu bi şekilde bitirdin bence. Ve artık aynı yaşta değiliz, beni geçtin yine, olsun.</p>
+    <div class="pics rv">
+      <figure class="pol l" style="--r:-3deg"><img loading="lazy" src="img/p07.jpg" alt="Eski bir fotoğrafta ikimiz"><figcaption>o zamanlar</figcaption></figure>
+      <figure class="pol l" style="--r:2.5deg"><img loading="lazy" src="img/p08.jpg" alt="Eski bir fotoğrafta Ela"><figcaption>o zamanlar</figcaption></figure>
+      <figure class="pol wide" style="--r:-1.5deg"><img loading="lazy" src="img/p01.jpg" alt="Ela gülümsüyor"><figcaption>şimdi, hâlâ aynı</figcaption></figure>
+    </div>
+    <p class="rv">22 yaşında da muhtemelen zor vakitlerimiz olucak, güzel vakitlerimiz olucak. İkimiz de değişmeye devam edeceğiz ama hep beraber olacağız. Hiçbir zaman birbirimizi bırakmadığımız bi yaş daha olucak.</p>
+    <div class="pics rv">
+      <figure class="pol l" style="--r:2deg"><img loading="lazy" src="img/p02.jpg" alt="Kafede ikimiz"><figcaption></figcaption></figure>
+      <figure class="pol" style="--r:-2.5deg"><img loading="lazy" src="img/p06.jpg" alt="Restoranda sarılırken"><figcaption></figcaption></figure>
+      <figure class="pol" style="--r:-1.5deg"><img loading="lazy" src="img/p16.jpg" alt="Şık kıyafetlerle bahçede"><figcaption></figcaption></figure>
+      <figure class="pol" style="--r:3deg"><img loading="lazy" src="img/p03.jpg" alt="Sarılırken"><figcaption></figcaption></figure>
+    </div>
+    <p class="rv">İnşallah istediğimiz şeyleri de başarıp keyifli bi yıl daha geçiririz. Derslerin, stajların, arkadaşlıkların, her şeyin istediğin gibi olsun. Arabanı da alcaklar, onu da diyim.</p>
+    <div class="pics rv">
+      <figure class="pol" style="--r:-2deg"><img loading="lazy" src="img/p04.jpg" alt="Ela arabanın yanında"><figcaption>arabanı da alcaklar</figcaption></figure>
+      <figure class="pol" style="--r:2.5deg"><img loading="lazy" src="img/p13.jpg" alt="Ela yemekte"><figcaption></figcaption></figure>
+      <figure class="pol l wide" style="--r:-1deg"><img loading="lazy" src="img/p20.jpg" alt="Arkadaşlarla"><figcaption></figcaption></figure>
+      <figure class="pol" style="--r:1.5deg"><img loading="lazy" src="img/p14.jpg" alt="Ela dev ayıya sarılıyor"><figcaption></figcaption></figure>
+      <figure class="pol" style="--r:-2.5deg"><img loading="lazy" src="img/p17.jpg" alt="Ela çiçeklerle"><figcaption></figcaption></figure>
+    </div>
+    <p class="rv">İyi ki hayatımdasın Ela. Durup dururken sana olan sevgimden ağlayabiliyorum, çok farklı bi his cidden. Hep hayatımda ol, beraber yaşlanalım.</p>
+    <div class="pics rv">
+      <figure class="pol" style="--r:2deg"><img loading="lazy" src="img/p11.jpg" alt="Gece selfie"><figcaption></figcaption></figure>
+      <figure class="pol" style="--r:-2.5deg"><img loading="lazy" src="img/p15.jpg" alt="Balık şapkalarla ayna selfiesi"><figcaption>balık kafalar</figcaption></figure>
+      <figure class="pol l" style="--r:-1.5deg"><img loading="lazy" src="img/p10.jpg" alt="Göl kenarında selfie"><figcaption></figcaption></figure>
+      <figure class="pol l" style="--r:2.5deg"><img loading="lazy" src="img/p12.jpg" alt="Ormanda Ela gülüyor"><figcaption></figcaption></figure>
+    </div>
+    <p class="end rv">Seviyom seni ♥</p>
+  </div>
+</section>
+
+<style>
+#extra{position:relative;z-index:1;display:none;padding:10px 14px 80px;text-align:center}
+.box{max-width:640px;margin:0 auto 28px;border-radius:18px;padding:28px 20px;background:#ffffff0d;border:1px solid #ffffff1f}
+.box h2{font:700 clamp(30px,7vw,38px)/1.05 Caveat,cursive;color:var(--paper);margin:0 0 6px}
+.box .sub{margin:0 0 20px;color:var(--soft)}
+.strip{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin-top:8px}
+.strip .pol figcaption{min-height:10px;padding:4px}
+.song{display:flex;align-items:center;gap:18px;text-align:left;flex-wrap:wrap;justify-content:center}
+.disc{width:96px;height:96px;flex:none;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.song .t{font:700 clamp(30px,7vw,36px)/1.05 Caveat,cursive;color:var(--paper)}
+.song .a{color:var(--soft);font-size:15px;margin-top:2px}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:20px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;padding:0 20px;border-radius:999px;font:700 15px Nunito,sans-serif;text-decoration:none;border:0;cursor:pointer;color:var(--ink);background:var(--blush)}
+.btn.alt{background:transparent;color:var(--blush);border:1.5px solid var(--blush)}
+.btn:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.cake{display:grid;grid-template-columns:repeat(11,minmax(0,1fr));gap:8px 6px;max-width:360px;margin:6px auto 0;padding:18px 14px 16px;border-radius:14px;background:linear-gradient(#f7d0da,#e8a3b6);box-shadow:inset 0 -6px 0 #d98aa0}
+.cd{position:relative;height:46px;display:flex;justify-content:center;align-items:flex-end}
+.cd i{display:block;width:6px;height:28px;border-radius:2px;background:repeating-linear-gradient(160deg,#fff 0 5px,#c9506f 5px 9px)}
+.cd b{position:absolute;bottom:28px;left:50%;width:9px;height:14px;margin-left:-4.5px;border-radius:50% 50% 45% 45%/60% 60% 40% 40%;background:radial-gradient(circle at 50% 70%,#fff6c9,var(--gold) 45%,#ff8a3d);box-shadow:0 0 10px 3px #ffcf6e88;animation:fl .5s ease-in-out infinite alternate;transition:opacity .25s}
+@keyframes fl{to{transform:scale(.88,1.08) rotate(3deg)}}
+.cake.out b{opacity:0}
+#wish{font:700 clamp(34px,8vw,44px)/1.1 Caveat,cursive;color:var(--gold);margin:18px 0 0;min-height:1.1em}
+</style>
+<section id="extra">
+  <div class="box rv">
+    <h2>Şarkımız</h2>
+    <div class="song">
+      <svg class="disc" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="48" fill="#1a0712"/><circle cx="50" cy="50" r="40" fill="none" stroke="#ffffff14"/><circle cx="50" cy="50" r="33" fill="none" stroke="#ffffff14"/><circle cx="50" cy="50" r="26" fill="none" stroke="#ffffff14"/><circle cx="50" cy="50" r="17" fill="#c9506f"/><path d="M50 47c-2-3-7-2-7 2 0 4 7 8 7 8s7-4 7-8c0-4-5-5-7-2z" fill="#fff8f4"/><circle cx="50" cy="50" r="2" fill="#1a0712"/></svg>
+      <div><div class="t">Geçmesin Günümüz</div><div class="a">Dedublüman</div></div>
+    </div>
+    <div class="btns">
+      <a class="btn" href="https://music.youtube.com/watch?v=dsHNlYhA3iE" target="_blank" rel="noopener">Şarkıyı aç</a>
+    </div>
+  </div>
+  <div class="box rv">
+    <h2>Bir dilek tut</h2>
+    <p class="sub">Sonra 22 mumu üfle</p>
+    <div class="cake" id="cake" aria-label="22 mum"></div>
+    <div class="btns"><button class="btn" id="blow">Mumları üfle</button></div>
+    <p id="wish" aria-live="polite"></p>
+  </div>
+  <div class="box rv">
+    <h2>Daha nicelerine</h2>
+    <div class="strip">
+      <figure class="pol" style="--r:-2deg"><img loading="lazy" src="img/p09.jpg" alt="Ela çiçeklerle merdivende"><figcaption></figcaption></figure>
+      <figure class="pol" style="--r:2deg"><img loading="lazy" src="img/p18.jpg" alt="Ela sinemada gülüyor"><figcaption></figcaption></figure>
+      <figure class="pol top" style="--r:-1deg"><img loading="lazy" src="img/p19.jpg" alt="Görüntülü konuşma"><figcaption></figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<style>
+#lb{position:fixed;inset:0;z-index:10;background:#14050ef2;display:none;place-items:center;padding:20px;cursor:zoom-out}
+#lb.on{display:grid}
+#lb img{max-width:100%;max-height:88svh;border-radius:6px;box-shadow:0 20px 60px #000}
+#lb span{position:absolute;bottom:18px;left:0;right:0;text-align:center;color:var(--soft);font-size:14px}
+</style>
+<div id="lb" role="dialog" aria-label="Fotoğraf"><img alt=""><span>Kapatmak için dokun</span></div>
+
+<script>
+{
+  const sky=document.getElementById('sky');
+  const heart='<path d="M12 21s-7-4.5-9.5-9C.8 8.6 2.7 4.5 6.6 4.5c2.2 0 3.6 1.3 4.4 2.6.8-1.3 2.2-2.6 4.4-2.6 3.9 0 5.8 4.1 4.1 7.5C19 16.5 12 21 12 21z"/>';
+  const cols=['#f5c6d2','#e27590','#ffcf6e','#fff8f4'];
+  sky.innerHTML=Array.from({length:16},(_,i)=>{
+    const s=10+Math.random()*16,l=Math.random()*100,d=9+Math.random()*10,dl=-Math.random()*18;
+    return `<svg viewBox="0 0 24 24" width="${s}" height="${s}" style="left:${l}%;animation-duration:${d}s;animation-delay:${dl}s" fill="${cols[i%4]}">${heart}</svg>`;
+  }).join('');
+
+  const cake=document.getElementById('cake');
+  cake.innerHTML=Array.from({length:22},()=>'<span class="cd"><i></i><b></b></span>').join('');
+
+  const env=document.getElementById('env');
+  const letter=document.getElementById('letter'),extra=document.getElementById('extra');
+  const rvs=[...document.querySelectorAll('.rv')];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let opened=false;
+  const reveal=()=>{
+    letter.style.display='block';extra.style.display='block';
+    if(reduce||!('IntersectionObserver' in window)){rvs.forEach(p=>p.classList.add('in'));}
+    else{
+      const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+      rvs.forEach((p,i)=>{if(i<2)p.style.transitionDelay=i*.5+'s';io.observe(p)});
+    }
+    letter.scrollIntoView({behavior:reduce?'auto':'smooth'});
+  };
+  env.addEventListener('click',()=>{
+    if(opened)return;opened=true;env.classList.add('open');
+    document.querySelector('.hint').textContent='Aşağı kaydır';
+    setTimeout(reveal,reduce?0:1500);
+  });
+
+  const lb=document.getElementById('lb'),lbi=lb.querySelector('img');
+  document.addEventListener('click',e=>{
+    const f=e.target.closest('.pol');
+    if(f){const im=f.querySelector('img');lbi.src=im.src;lbi.alt=im.alt;lb.classList.add('on');}
+  });
+  lb.addEventListener('click',()=>lb.classList.remove('on'));
+  document.addEventListener('keydown',e=>{if(e.key==='Escape')lb.classList.remove('on')});
+
+  const blow=document.getElementById('blow'),wish=document.getElementById('wish');
+  blow.addEventListener('click',()=>{
+    const out=cake.classList.toggle('out');
+    wish.textContent=out?'İyi ki doğdun Ela ♥':'';
+    blow.textContent=out?'Tekrar yak':'Mumları üfle';
+  });
+}
+</script>
+</body>
+</html>
