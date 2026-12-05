@@ -36,8 +36,8 @@ body{background:radial-gradient(120% 80% at 50% 0%,var(--bg2),var(--bg) 70%) fix
 .hint{color:var(--soft);font-size:15px;margin:0 0 34px;opacity:.85}
 .env{position:relative;width:min(340px,86vw);aspect-ratio:1.6;margin:0 auto;cursor:pointer;perspective:900px;border:0;background:none;padding:0;display:block}
 .env:focus-visible{outline:3px solid var(--gold);outline-offset:10px;border-radius:8px}
-.back{position:absolute;inset:0;background:#c9506f;border-radius:10px;box-shadow:0 30px 60px -20px #0009}
-.card{position:absolute;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:6px;transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s;display:grid;place-items:center;color:var(--ink);font-size:28px}
+.back{position:absolute;inset:0;z-index:0;background:#c9506f;border-radius:10px;box-shadow:0 30px 60px -20px #0009}
+.card{position:absolute;z-index:1;left:7%;right:7%;top:8%;height:84%;background:var(--paper);border-radius:6px;transition:transform 1s cubic-bezier(.2,.8,.2,1) .5s;display:grid;place-items:center;color:var(--ink);font-size:28px}
 .front{position:absolute;inset:0;border-radius:10px;background:
   linear-gradient(to top right,#d9647f 49.6%,transparent 50%) left/50% 100% no-repeat,
   linear-gradient(to top left,#d9647f 49.6%,transparent 50%) right/50% 100% no-repeat;z-index:2}
